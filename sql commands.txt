@@ -1,0 +1,344 @@
+create database training;
+use training;
+create table product(pid int,pname varchar(78),cost int,manufacturer_name varchar(89),manufactured_date date);
+insert into product values(1,"lux",34,"HUL","2017-07-12");
+insert into product values(2,"locks",1200,"Godrej","2018-11-5");
+select * from product;
+use training;
+create table employee(eid  int not null primary key,name varchar(50) not null unique,salary int,bg varchar(40) default 'O+ve',age int check(age between 18 and 60),email varchar(49) unique);
+insert into employee values(4,"ravi",36000,48,"ravi@gmail.com");
+insert into employee values(5,"raj",3607,87,null);
+
+
+
+use training;
+CREATE TABLE states (
+    sid INT PRIMARY KEY,
+    sname VARCHAR(50) NOT NULL UNIQUE
+);
+INSERT INTO states VALUES
+(1,'karnataka'),
+(2,'tamilnadu'),
+(3,'uttarpradesh'),
+(4,'madhyapradesh'),
+(5,'maharashtra'),
+(6,'kerala'),
+(7,'andhrapradesh');
+
+CREATE TABLE student (
+    sid INT PRIMARY KEY,
+    name VARCHAR(50) NOT NULL,
+    stateid INT,
+    FOREIGN KEY (stateid) REFERENCES states(sid)
+);
+INSERT INTO student VALUES
+(1,'rajeev',1),
+(2,'mahesh',3),
+(3,'veena',6),
+(4,'vani',7),
+(5,'kishore',1);
+
+SELECT s.sid, s.name, st.sname
+FROM student s
+JOIN states st
+ON s.stateid = st.sid;
+
+SELECT sid, name, stateid
+FROM student;
+
+
+use training;
+create table blood_group2(id int primary key,bg varchar(57) not null unique);
+insert into blood_group2 values(1,"o+ve");
+insert into blood_group2 values(2,"o-ve");
+insert into blood_group2 values(3,"b+ve");
+insert into blood_group2 values(4,"b-ve");
+
+create table state2(id int primary key,state_name varchar(43) unique);
+insert into state2 values(1,"kadapa");
+insert into state2 values(2,"karnataka");
+insert into state2 values(3,"kerala");
+insert into state2 values(4,"andhra");
+insert into state2 values(5,"anantapur");
+
+create table employee2(eid int,ename varchar(43),age int,bg varchar(40),state varchar(40),foreign key(bg) references blood_group2(id),foreign key(state) references state2(id));
+insert into employee2 values(1,"mahesh",25,"o+ve","kadapa");
+insert into employee2 values(2,"suresh",24,"b-ve","andhra");
+insert into employee2 values(3,"veena",30,"o-ve","anantapur");
+insert into employee2 values(4,"kiran",35,"b+ve","kerala");
+insert into employee2 values(5,"ravi",25,"o+ve","anantapur");
+
+SELECT e.eid, e.ename, e.age, b.bg, s.state_name
+FROM employee2 e
+JOIN blood_group2 b ON e.bg = b.id
+JOIN state2 s ON e.state = s.id;
+
+
+use data;
+CREATE TABLE employee (
+    eid INT,
+    fname VARCHAR(50),
+    lname VARCHAR(50),
+    age INT,
+    salary INT NULL,
+    dept VARCHAR(20),
+    doj DATE
+);
+INSERT INTO employee (eid, fname, lname, age, salary, dept, doj) VALUES
+(1, 'rajeev', 'sukla', 23, 12000, '.net', '2011-10-23'),
+(2, 'sowmya', 'kumari', 23, 19000, 'db', '2010-11-13'),
+(3, 'kishore', 'kumar', 27, 36000, 'android', '2011-10-16'),
+(4, 'abimanyu', 'biswal', 22, NULL, 'android', '2010-02-20'),
+(5, 'soni', 'kumar', 24, 21800, '.net', '2009-06-21'),
+(6, 'anu', '_singh', 22, 12000, 'db', '2010-10-23'),
+(7, '_dinesh', 'moh%anty', 23, 15000, '.net', '2009-08-26'),
+(8, 'nishala', '_kumari', 22, 18000, 'db', '2008-07-19');
+select * from employee;
+
+select concat(fname,lname) as 'fullname',age from employee;
+
+select * from employee order by age
+
+
+select * from employee order by fname,lname,age
+
+select distinct * from employee 
+
+select distinct * from employee order by  age desc limit 4
+
+select * from employee where salary >20000
+
+select concat(fname,lname)as 'fullname',age from employee where age between 20 and 23
+
+select * from employee where salary between 15000 and 20000
+
+select * from employee where salary not between 15000 and 20000
+
+select * from employee where salary in (15000,21800,36000)
+select * from employee where salary not in (15000,21800,36000)
+select * from employee where salary is null
+select * from employee where salary is not null
+
+
+-- lab1 where clause 
+use data;
+CREATE TABLE patients (
+    pid INT,
+    fname VARCHAR(50),
+    lname VARCHAR(50),
+    age INT,
+    bg VARCHAR(10)
+);
+
+INSERT INTO patients (pid, fname, lname, age, bg) VALUES
+(1, 'madhava', 'reddy', 45, 'o+ve'),
+(2, 'abhinav', 'bandra', 45, 'o-ve'),
+(4, 'hari', 'kiran', 60, 'b-ve'),
+(3, 'madhava', 'kiran', 52, 'o+ve'),
+(5, 'veena', 'kumari', 42, NULL),
+(6, 'k_iran', 'kumar', 39, 'b-ve'),
+(2, 'abhinav', 'bandra', 45, 'o-ve'),
+(7, 'mahes%h', 'nambootri', 36, 'b+ve'),
+(8, 'rahul', 'kumar', 46, 'b-ve'),
+(9, 'bharat', 'kumar', 56, 'b-ve');
+
+select * from patients;
+
+select * from patients where age>40;
+select * from patients where age between 40 and 50;
+select * from patients where age>40 and bg!='o-ve';
+select * from patients where  bg is not null;
+select * from patients where bg is null;
+select * from patients where age in(42,36,60);
+select * from patients where age not in(42,36,60);
+select * from patients where age>40 order by bg desc limit 3;
+select * from patients where fname like 'a%';
+select * from patients where fname like '%a';
+select * from patients where fname like '%a%';
+select * from patients where fname like '_a%';
+select * from patients where fname like 'a%_';
+
+-- like clause lab_1
+
+select * from patients where fname like 'm%';
+select * from patients where lname like '%i';
+select * from patients where lname like '%a_';
+select * from patients where lname like '%r__';
+select * from patients where lname like '%r__';
+select * from patients where fname like '%a%';
+
+INSERT INTO employee (eid, fname, lname, age, salary, dept, doj) VALUES
+(9,'giri','babu',27,18000,'.net','2014-06-24');
+
+SET SQL_SAFE_UPDATES = 0;
+update employee set fname='rice',lname='tin' where eid=9;
+select * from employee;
+delete from employee where eid=9;
+
+-- insert update delete lab1
+
+insert into patients values(10,'ahana','kumar',78,'o+ve');
+insert into patients values(11,'silli','suresh',81,'null');
+update patients set fname='raja',lname='raveender',age=66,bg='o_ve' where pid=10;
+select * from patients;
+update patients set fname='meena',lname='kumari',age=66,bg='o_ve' where pid=11;
+delete from patients where pid=10;
+delete from patients where pid=11;
+delete from patients;
+drop table patients;
+truncate table employee;
+
+
+
+-- AGGREGATE FUNCTIONS
+
+
+use data;
+CREATE TABLE employe (
+    eid INT,
+    fname VARCHAR(50),
+    lname VARCHAR(50),
+    age INT,
+    salary INT NULL,
+    dept VARCHAR(20),
+    doj DATE
+);
+INSERT INTO employe (eid, fname, lname, age, salary, dept, doj) VALUES
+(1, 'rajeev', 'sukla', 23, 12000, '.net', '2011-10-23'),
+(2, 'sowmya', 'kumari', 23, 19000, 'db', '2010-11-13'),
+(3, 'kishore', 'kumar', 27, 36000, 'android', '2011-10-16'),
+(4, 'abimanyu', 'biswal', 22, NULL, 'android', '2010-02-20'),
+(5, 'soni', 'kumar', 24, 21800, '.net', '2009-06-21'),
+(6, 'anu', '_singh', 22, 12000, 'db', '2010-10-23'),
+(7, '_dinesh', 'moh%anty', 23, 15000, '.net', '2009-08-26'),
+(8, 'nishala', '_kumari', 22, 18000, 'db', '2008-07-19');
+select * from employe;
+select avg(age) as 'avg_age' from employe;
+select avg(salary) as 'avg_salary' from employe;
+select min(age) as 'min_age' from employe;
+select max(age) as 'max_age' from employe;
+select max(salary) as 'max_salary' from employe;
+select min(salary) as 'min_salary' from employe;
+select sum(salary) as 'sum_salary' from employe;
+select sum(age) as 'sum_age' from employe;
+select count(age) as 'count_age' from employe;
+
+select age,salary from employe group by age,salary;
+
+select dept,count(*) as 'count' from employe group by dept;
+select dept from employe group by dept;
+select max(age) as 'maax_age' ,doj from employe group by doj;
+
+
+use data;
+CREATE TABLE patient1 (
+    pid INT,
+    fname VARCHAR(50),
+    lname VARCHAR(50),
+    age INT,
+    bg VARCHAR(10)
+);
+
+INSERT INTO patient1 (pid, fname, lname, age, bg) VALUES
+(1, 'madhava', 'reddy', 45, 'o+ve'),
+(2, 'abhinav', 'bandra', 45, 'o-ve'),
+(4, 'hari', 'kiran', 60, 'b-ve'),
+(3, 'madhava', 'kiran', 52, 'o+ve'),
+(5, 'veena', 'kumari', 42, NULL),
+(6, 'k_iran', 'kumar', 39, 'b-ve'),
+(2, 'abhinav', 'bandra', 45, 'o-ve'),
+(7, 'mahes%h', 'nambootri', 36, 'b+ve'),
+(8, 'rahul', 'kumar', 46, 'b-ve'),
+(9, 'bharat', 'kumar', 56, 'b-ve');
+ 
+select max(age) as 'max_age' ,bg from patient1 group by bg;
+select lname,min(age) as 'min_age' from patient1 group by bg,lname;
+
+
+
+
+-- sub queries
+use data;
+CREATE TABLE employe1 (
+    eid INT,
+    fname VARCHAR(50),
+    lname VARCHAR(50),
+    age INT,
+    salary INT NULL,
+    dept VARCHAR(20),
+    doj DATE
+);
+INSERT INTO employe1 (eid, fname, lname, age, salary, dept, doj) VALUES
+(1, 'rajeev', 'sukla', 23, 12000, '.net', '2011-10-23'),
+(2, 'sowmya', 'kumari', 23, 19000, 'db', '2010-11-13'),
+(3, 'kishore', 'kumar', 27, 36000, 'android', '2011-10-16'),
+(4, 'abimanyu', 'biswal', 22, NULL, 'android', '2010-02-20'),
+(5, 'soni', 'kumar', 24, 21800, '.net', '2009-06-21'),
+(6, 'anu', '_singh', 22, 12000, 'db', '2010-10-23'),
+(7, '_dinesh', 'moh%anty', 23, 15000, '.net', '2009-08-26'),
+(8, 'nishala', '_kumari', 22, 18000, 'db', '2008-07-19');
+select e1.salary from employe1 e1 where 1= 
+(select count(*) from employe1 e2 where e2.salary>e1.salary);
+
+select p1.* from patient1 p1 where 3=( select 
+count(distinct(p2.pid)) from patient1 p2 where 
+p2.age>p1.age);
+
+-- JOINS
+USE data;
+CREATE TABLE department1 (
+    dept_id INT PRIMARY KEY,
+    dept_name VARCHAR(50)
+);
+INSERT INTO department1 VALUES
+(101, 'CSE'),
+(102, 'ECE'),
+(103, 'MECH');
+
+use data;
+CREATE TABLE student2 (
+    sid INT PRIMARY KEY,
+    name VARCHAR(50),
+    dept_id INT,
+    FOREIGN KEY (dept_id) REFERENCES department1(dept_id)
+);
+INSERT INTO student2 VALUES
+(1, 'Ravi', 101),
+(2, 'Sita', 102),
+(3, 'Arun', 103);
+SELECT s.sid, s.name, d.dept_name
+FROM student2 s
+INNER JOIN department1 d
+ON s.dept_id = d.dept_id;
+
+SELECT s.sid, s.name, d.dept_name
+FROM student2 s
+LEFT JOIN department1 d
+ON s.dept_id = d.dept_id;
+
+SELECT s.sid, s.name, d.dept_name
+FROM student2 s
+RIGHT JOIN department1 d
+ON s.dept_id = d.dept_id;
+
+SELECT s.sid, s.name, d.dept_name
+FROM student2 s
+LEFT JOIN department1 d
+ON s.dept_id = d.dept_id
+
+UNION
+
+SELECT s.sid, s.name, d.dept_name
+FROM student2 s
+RIGHT JOIN department1 d
+ON s.dept_id = d.dept_id;
+
+SELECT name FROM student2
+UNION ALL
+SELECT name FROM department1;
+
+
+
+
+
+
